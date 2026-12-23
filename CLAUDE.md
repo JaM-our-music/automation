@@ -69,6 +69,12 @@ The session that opened the pull request cleans up once it is merged, even if th
 2. Check that the pull request's worktree has no uncommitted changes or untracked files, and that its `HEAD` and the local branch are both the head commit of the merged pull request. If not, leave both as they are and tell the user.
 3. Remove the worktree, then delete the branch with `git branch -D`, because Git does not recognise squashed or rebased branches as merged.
 
+That session may be gone by the time the pull request is merged. So when an Architect or Implementer session starts, it also looks for leftovers, after updating the main checkout:
+
+- Find local branches whose pull request is merged, and follow steps 2 and 3 for each one. If a branch has no worktree, check only the branch.
+- Skip a worktree that belongs to another session in the app's session list. Removing it would break that session.
+- Leave everything else alone, including branches with an open or closed pull request, or with none.
+
 ## Review
 
 Every pull request gets an independent review before the user is asked to merge it.
