@@ -2,9 +2,9 @@
 
 ## Versioning
 
-Version: 1.1
+Version: 1.2
 
-When making changes to this file, make sure to upload it as the ChatGPT project instructions.
+After a change to this file is merged into `main`, upload it as the ChatGPT project instructions.
 
 ## GitHub — Single Source of Truth
 
