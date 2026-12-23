@@ -65,9 +65,9 @@ The main checkout is the folder that the worktrees are created from. Keep it on 
 
 The session that opened the pull request cleans up once it is merged, even if the user merged it on GitHub.
 
-1. Update the main checkout, as described in "Main checkout".
-2. Remove the worktree of the pull request. If it has uncommitted changes, leave it and tell the user.
-3. Delete the local branch. Git does not recognise squashed or rebased branches as merged, so this needs `git branch -D`. First check that the last commit of the branch is the head commit of the merged pull request. If it is not, leave the branch and tell the user.
+1. Update the main checkout, as described in "Main checkout". Run the next steps from there.
+2. Check that the pull request's worktree has no uncommitted changes or untracked files, and that its `HEAD` and the local branch are both the head commit of the merged pull request. If not, leave both as they are and tell the user.
+3. Remove the worktree, then delete the branch with `git branch -D`, because Git does not recognise squashed or rebased branches as merged.
 
 ## Review
 
