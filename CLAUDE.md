@@ -27,6 +27,18 @@ Every session has one role.
 - Give a nested session its title when you start it. A session that the user started renames itself as soon as it knows the number.
 - An Architect session keeps the title it has until it has an issue.
 
+### Signature on GitHub
+
+Every issue, pull request description and comment that a session publishes on GitHub ends with one line that identifies the session:
+
+```text
+Posted by: `Architect Issue #12: <short description>`, ID `local_<id>`
+```
+
+- Use the session's current title and its ID in the app.
+- Keep the backticks, because GitHub turns "#3" into a link to another issue or pull request.
+- A session that edits something another session published leaves that session's line as it is, unless a rule below says to replace it.
+
 ## Main checkout
 
 The main checkout is the folder that the worktrees are created from. Keep it on `main` and up to date with GitHub.
@@ -42,7 +54,7 @@ The main checkout is the folder that the worktrees are created from. Keep it on 
 - Finish with one of these:
   - **A GitHub issue**, when the work needs a design. Settle every design question first, so that someone who has not seen the conversation can implement it. State the goal, the decisions and their reasons, what is in and out of scope, and how to tell that it is done.
   - **A pull request**, when the change is simple: it fits in one small pull request and leaves no design question open. It follows the same pull request and review rules as an Implementer's.
-- After creating an issue, rename this session, then add its title and ID to the end of the issue, so that an Implementer can reach it.
+- After creating an issue, rename this session, then add its signature to the issue, so that an Implementer can reach it.
 - When the user wants the work to start straight away, start an Implementer as a nested session and give it the issue number.
 - When an Implementer sends a question, discuss it with the user instead of deciding alone. Record the decision in the issue, then reply to the Implementer.
 
@@ -52,7 +64,7 @@ The main checkout is the folder that the worktrees are created from. Keep it on 
 - Split the issue into slices if it is too big for one pull request. Each slice is the smallest change that can be delivered alone and leaves `main` working. List the slices on the issue before starting the first one. Write "Slice 3" there, because GitHub turns "#3" into a link to another issue or pull request.
 - Refer every question about design, architecture or a choice between solutions to the Architect session named in the issue. Find that session in the app's session list by its ID, because its title may have changed. If you are not sure whether something is a design question, refer it.
 - Pause the work that depends on the answer, and continue once the decision is recorded in the issue.
-- If a question comes up and the Architect session is not named in the issue or not in the session list, stop and ask the user to open a new one for the issue. The new Architect puts its own title and ID in the issue in place of the old ones.
+- If a question comes up and the Architect session is not named in the issue or not in the session list, stop and ask the user to open a new one for the issue. The new Architect puts its own signature in the issue in place of the old one.
 
 ## Pull requests
 
