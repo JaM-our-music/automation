@@ -55,7 +55,7 @@ The main checkout is the folder that the worktrees are created from. Keep it on 
 - Finish with one of these:
   - **A GitHub issue**, when the work needs a design. Settle every design question first, so that someone who has not seen the conversation can implement it. State the goal, the decisions and their reasons, what is in and out of scope, and how to tell that it is done.
   - **A pull request**, when the change is simple: it fits in one small pull request and leaves no design question open. It follows the same pull request and review rules as an Implementer's.
-- After creating an issue, or a pull request that has no issue, rename this session, then add its signature there. An Implementer uses the signature in the issue to reach the Architect.
+- After creating an issue, rename this session, then add its signature to the issue, so that an Implementer can reach it. If this session has no issue, do the same after creating a pull request.
 - When the user wants the work to start straight away, start an Implementer as a nested session and give it the issue number.
 - When an Implementer sends a question, discuss it with the user instead of deciding alone. Record the decision in the issue, then reply to the Implementer.
 
