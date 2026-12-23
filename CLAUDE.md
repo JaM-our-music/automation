@@ -71,8 +71,8 @@ The session that opened the pull request cleans up once it is merged, even if th
 
 That session may be gone by the time the pull request is merged. So when an Architect or Implementer session starts, it also looks for leftovers, after updating the main checkout:
 
-- Find local branches whose pull request is merged, and follow steps 2 and 3 for each one. If a branch has no worktree, check only the branch.
-- Skip a worktree that belongs to another session in the app's session list. Removing it would break that session.
+- Find local branches whose pull request is merged, and follow steps 2 and 3 for each one. If a branch has no worktree, or the worktree's folder no longer exists, check only the branch.
+- Skip a branch whose worktree is the folder of another session in the app's session list. Removing it would break that session.
 - Leave everything else alone, including branches with an open or closed pull request, or with none.
 
 ## Review
