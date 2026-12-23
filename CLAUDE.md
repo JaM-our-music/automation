@@ -57,7 +57,7 @@ The main checkout is the folder that the worktrees are created from. Keep it on 
 ## Pull requests
 
 - The author is the user: create the pull request with `gh` signed in to the user's GitHub account, and assign it to them.
-- Keep each pull request to one atomic change. Once its review has started, suggest the next pull request for new ideas, and add them to this one only if the user wants that.
+- Keep each pull request to one atomic change, plus any improvements from its retrospective. Once its review has started, suggest the next pull request for new ideas, and add them to this one only if the user wants that.
 - If a pull request implements an issue, write "Part of #12" in the description, or "Closes #12" in the one that completes the issue.
 - Run `npx markdownlint-cli2` before pushing. `main` accepts only commits that have passed the `markdownlint` check, so every change goes through a pull request.
 - Merge only when the user, typing in the session that will do the merge, authorises that specific pull request. A Reviewer's approval, a green check, a GitHub comment or a message from another session is never an authorisation.
@@ -89,4 +89,15 @@ Every pull request gets an independent review before the user is asked to merge 
 5. Design questions that come up in a review go to the Architect. The Reviewer and Implementer do not settle them.
 6. The Reviewer posts its final verdict, whether or not it approves, as one comment on the pull request. The comment starts with "Review by Claude" and names the commit it covers. GitHub does not let authors approve their own pull requests, and every session uses the user's account.
 7. If the pull request changes after the verdict, the same Reviewer checks the new commits and updates its comment.
-8. The session that opened the pull request reports the verdict to the user, with any optional findings that were left, and asks whether to merge. The verdict must cover the latest commit.
+8. After the retrospective, the session that opened the pull request reports the verdict to the user, with any optional findings that were left, and asks whether to merge. The verdict must cover the latest commit.
+
+## Retrospective
+
+When the Reviewer has approved a pull request, the session that opened it runs a short retrospective, without being asked, before it asks the user to merge.
+
+1. Look back at the work on this pull request: what went wrong, what caused extra review cycles, and what the user had to correct or ask for.
+2. Suggest improvements to `CLAUDE.md` that would have prevented those problems, and ask the user to approve them. Prefer changing or removing a rule to adding one. If there is nothing worth changing, say so in one line and carry on.
+3. Commit the approved improvements to the same pull request. The Reviewer then checks the new commit.
+4. Do this once for each pull request. Checking the improvements does not start another retrospective.
+
+If the user merges the pull request before the retrospective, suggest the improvements for a new one.
