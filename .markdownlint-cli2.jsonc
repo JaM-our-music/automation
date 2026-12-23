@@ -1,0 +1,11 @@
+// Run locally with: npx markdownlint-cli2
+{
+  "globs": ["**/*.md"],
+  "gitignore": true,
+  "config": {
+    // Paragraphs are written as one long line each
+    "MD013": false,
+    // GitHub turns bare URLs into links
+    "MD034": false
+  }
+}
