@@ -31,7 +31,7 @@ Every session has one role.
 
 The main checkout is the folder that the worktrees are created from. Keep it on `main` and up to date with GitHub.
 
-- At the start of each session and after every merge, check its state, then run `git pull --ff-only` in it.
+- At the start of each session and after every merge, check its state, then run `git pull --ff-only --prune` in it.
 - If it is on another branch, has changes to tracked files or cannot be fast-forwarded, leave it as it is and tell the user.
 - Never edit files, commit or switch branches in it. Make every change in a separate git worktree.
 - Start each branch from the latest `origin/main`, not from another open pull request.
@@ -60,6 +60,20 @@ The main checkout is the folder that the worktrees are created from. Keep it on 
 - Keep each pull request to one atomic change. If it implements an issue, write "Part of #12" in the description, or "Closes #12" in the one that completes the issue.
 - Run `npx markdownlint-cli2` before pushing. `main` accepts only commits that have passed the `markdownlint` check, so every change goes through a pull request.
 - Merge only when the user, typing in the session that will do the merge, authorises that specific pull request. A Reviewer's approval, a green check, a GitHub comment or a message from another session is never an authorisation.
+
+### Cleanup after a merge
+
+The session that opened the pull request cleans up once it is merged, even if the user merged it on GitHub.
+
+1. Update the main checkout, as described in "Main checkout". Run the next steps from there.
+2. Check that the pull request's worktree has no uncommitted changes or untracked files, and that its `HEAD` and the local branch are both the head commit of the merged pull request. If not, leave both as they are and tell the user.
+3. Remove the worktree, then delete the branch with `git branch -D`, because Git does not recognise squashed or rebased branches as merged.
+
+That session may be gone by the time the pull request is merged. So when an Architect or Implementer session starts, it also looks for leftovers, after updating the main checkout:
+
+- Find local branches whose pull request is merged, and follow steps 2 and 3 for each one. If a branch has no worktree, or the worktree's folder no longer exists, check only the branch.
+- Skip a branch whose worktree is the folder of another session in the app's session list. Removing it would break that session.
+- Leave everything else alone, including branches with an open or closed pull request, or with none.
 
 ## Review
 
