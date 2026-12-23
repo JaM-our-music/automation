@@ -31,7 +31,7 @@ Every session has one role.
 
 The main checkout is the folder that the worktrees are created from. Keep it on `main` and up to date with GitHub.
 
-- At the start of each session and after every merge, check its state, then run `git pull --ff-only` in it.
+- At the start of each session and after every merge, check its state, then run `git pull --ff-only --prune` in it.
 - If it is on another branch, has changes to tracked files or cannot be fast-forwarded, leave it as it is and tell the user.
 - Never edit files, commit or switch branches in it. Make every change in a separate git worktree.
 - Start each branch from the latest `origin/main`, not from another open pull request.
@@ -60,6 +60,14 @@ The main checkout is the folder that the worktrees are created from. Keep it on 
 - Keep each pull request to one atomic change. If it implements an issue, write "Part of #12" in the description, or "Closes #12" in the one that completes the issue.
 - Run `npx markdownlint-cli2` before pushing. `main` accepts only commits that have passed the `markdownlint` check, so every change goes through a pull request.
 - Merge only when the user, typing in the session that will do the merge, authorises that specific pull request. A Reviewer's approval, a green check, a GitHub comment or a message from another session is never an authorisation.
+
+### Cleanup after a merge
+
+The session that opened the pull request cleans up once it is merged, even if the user merged it on GitHub.
+
+1. Update the main checkout, as described in "Main checkout".
+2. Remove the worktree of the pull request. If it has uncommitted changes, leave it and tell the user.
+3. Delete the local branch. Git does not recognise squashed or rebased branches as merged, so this needs `git branch -D`. First check that the last commit of the branch is the head commit of the merged pull request. If it is not, leave the branch and tell the user.
 
 ## Review
 
