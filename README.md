@@ -7,6 +7,8 @@ JaM (Johnnie and Millie) is our father-and-daughter musical project. We share Ma
 This repository brings together tools, scripts, workflows and documentation to support and automate our musical learning, audio and video production, content publishing, promotion of Maria as a musician, and potential monetisation.
 
 - [AV1 and HDR video production guide](JaM_AV1_HDR.md)
+- [LinkedIn post template](LinkedIn_post_template_JaM.md)
+- [ChatGPT project instructions](ChatGPT_project_instructions.md)
 
 ## Follow JaM
 
