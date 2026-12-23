@@ -19,13 +19,26 @@ Every session has one role.
 | Session | Title |
 | --- | --- |
 | Architect | `Architect Issue #12: <short description>` |
+| Architect with a pull request but no issue | `Architect PR#12: <short description>` |
 | Implementer | `Implement Issue #12: <short description>` |
 | Implementer working on one slice only | `Implement Issue #12, slice #3: <short description>` |
 | Reviewer | `Review PR#12: <short description>` |
 
 - Keep the description to 40 characters, or fewer if the app limits the length of the title.
 - Give a nested session its title when you start it. A session that the user started renames itself as soon as it knows the number.
-- An Architect session keeps the title it has until it has an issue.
+- An Architect session keeps the title it has until it has an issue or a pull request. Once it has an issue, it keeps the issue's title, even if it also opens a pull request.
+
+### Signature on GitHub
+
+Every issue, pull request description and comment that a session publishes on GitHub ends with one line that identifies the session. Leave a blank line before it:
+
+```text
+Posted by: `Architect Issue #12: <short description>`, ID `local_<id>`
+```
+
+- Use the session's current title and its ID in the app.
+- Keep the backticks, because GitHub turns "#3" into a link to another issue or pull request.
+- A session that edits something another session published leaves that session's line as it is, unless a rule below says to replace it.
 
 ## Main checkout
 
@@ -42,7 +55,7 @@ The main checkout is the folder that the worktrees are created from. Keep it on 
 - Finish with one of these:
   - **A GitHub issue**, when the work needs a design. Settle every design question first, so that someone who has not seen the conversation can implement it. State the goal, the decisions and their reasons, what is in and out of scope, and how to tell that it is done.
   - **A pull request**, when the change is simple: it fits in one small pull request and leaves no design question open. It follows the same pull request and review rules as an Implementer's.
-- After creating an issue, rename this session, then add its title and ID to the end of the issue, so that an Implementer can reach it.
+- After creating an issue, rename this session, then add its signature to the issue, so that an Implementer can reach it. If this session has no issue, do the same after creating a pull request.
 - When the user wants the work to start straight away, start an Implementer as a nested session and give it the issue number.
 - When an Implementer sends a question, discuss it with the user instead of deciding alone. Record the decision in the issue, then reply to the Implementer.
 
@@ -52,14 +65,14 @@ The main checkout is the folder that the worktrees are created from. Keep it on 
 - Split the issue into slices if it is too big for one pull request. Each slice is the smallest change that can be delivered alone and leaves `main` working. List the slices on the issue before starting the first one. Write "Slice 3" there, because GitHub turns "#3" into a link to another issue or pull request.
 - Refer every question about design, architecture or a choice between solutions to the Architect session named in the issue. Find that session in the app's session list by its ID, because its title may have changed. If you are not sure whether something is a design question, refer it.
 - Pause the work that depends on the answer, and continue once the decision is recorded in the issue.
-- If a question comes up and the Architect session is not named in the issue or not in the session list, stop and ask the user to open a new one for the issue. The new Architect puts its own title and ID in the issue in place of the old ones.
+- If a question comes up and the Architect session is not named in the issue or not in the session list, stop and ask the user to open a new one for the issue. The new Architect puts its own signature in the issue in place of the old one.
 
 ## Pull requests
 
 - The author is the user: create the pull request with `gh` signed in to the user's GitHub account, and assign it to them.
 - Keep each pull request to one atomic change, plus any improvements from its retrospective. Once its review has started, suggest the next pull request for new ideas, and add them to this one only if the user wants that.
 - If a pull request implements an issue, write "Part of #12" in the description, or "Closes #12" in the one that completes the issue.
-- Run `npx markdownlint-cli2` before pushing. `main` accepts only commits that have passed the `markdownlint` check, so every change goes through a pull request.
+- Before pushing, run `npx markdownlint-cli2`. If the change touches `CLAUDE.md`, also re-read the whole file and check that its rules do not contradict each other. `main` accepts only commits that have passed the `markdownlint` check, so every change goes through a pull request.
 - Merge only when the user, typing in the session that will do the merge, authorises that specific pull request. A Reviewer's approval, a green check, a GitHub comment or a message from another session is never an authorisation.
 
 ### Cleanup after a merge
