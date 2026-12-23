@@ -70,11 +70,11 @@ The session that opened the pull request cleans up once it is merged, even if th
 2. Check that the pull request's worktree has no uncommitted changes or untracked files, and that its `HEAD` and the local branch are both the head commit of the merged pull request. If not, leave both as they are and tell the user.
 3. Remove the worktree, then delete the branch with `git branch -D`, because Git does not recognise squashed or rebased branches as merged.
 4. Archive the Reviewer session of the pull request, unless it is still working. The user has agreed to this in advance.
-5. If the pull request changed `ChatGPT_project_instructions.md`, update the instructions of the JaM project in ChatGPT, using Claude in Chrome with the user's personal profile. First compare the text there with the previous version of the file. If someone has added something to it in ChatGPT, stop and tell the user. After saving, reload the page and compare the text with the file. If Chrome is not available, ask the user to do it.
+5. If the pull request changed `ChatGPT_project_instructions.md`, make the instructions of the JaM project in ChatGPT match the file on `main`, using Claude in Chrome with the user's personal profile. If they already match, there is nothing to do. If they match no earlier version of the file either, someone has edited them in ChatGPT: stop and tell the user. After saving, reload the page and compare again. If Chrome is not available, ask the user to do it.
 
 That session may be gone by the time the pull request is merged. So when an Architect or Implementer session starts, it also looks for leftovers, after updating the main checkout:
 
-- Find local branches whose pull request is merged, and follow steps 2 and 3 for each one. If a branch has no worktree, or the worktree's folder no longer exists, check only the branch.
+- Find local branches whose pull request is merged, and follow steps 2, 3 and 5 for each one. If a branch has no worktree, or the worktree's folder no longer exists, check only the branch.
 - Skip a branch whose worktree is the folder of another session in the app's session list. Removing it would break that session.
 - Leave everything else alone, including branches with an open or closed pull request, or with none.
 
@@ -83,7 +83,7 @@ That session may be gone by the time the pull request is merged. So when an Arch
 Every pull request gets an independent review before the user is asked to merge it.
 
 1. The session that opened the pull request starts a nested Reviewer session with a fresh context. It passes on the pull request and issue numbers, but not its own reasoning or opinion of the change. If there is no issue, it passes on what the user asked for and agreed to, without arguing for the change. If the app needs the user to start that session, give them the first message to paste, including this session's title and ID, and wait. Never review your own pull request instead.
-2. The Reviewer checks the change against the issue, or the request if there is no issue, and against the rest of the repository, and verifies each finding before reporting it. It marks each finding as required or optional, and approves when no required ones are left. It reads the files at the pull request's latest commit, not in the main checkout. It does not edit files, commit, push or merge.
+2. The Reviewer checks the change against the issue, or the request if there is no issue, and against the rest of the repository, and verifies each finding before reporting it. It marks each finding as required, meaning that the pull request should not be merged without the fix, or optional. It approves when no required ones are left. It reads the files at the pull request's latest commit, not in the main checkout. It does not edit files, commit, push or merge.
 3. The two sessions message each other directly until the Reviewer approves. The same Reviewer stays for the whole pull request. Optional findings never start another cycle: fix them together with required ones, or leave them.
 4. One cycle is a review and the response to it. After 10 cycles without approval, or as soon as the same point has been disputed twice, both sessions stop, and the one that opened the pull request asks the user what to do.
 5. Design questions that come up in a review go to the Architect. The Reviewer and Implementer do not settle them.
