@@ -3,7 +3,7 @@ Instructions for a new post in JaM company: https://www.linkedin.com/company/111
 
 Use the template:
 ---
-🗓️ <date in format: "dd MMM YYYYY"> | JaM Archive - <location>
+🗓️ <date in format: "dd MMM YYYY"> | JaM Archive - <location>
 What happened (1–2 lines)
 A quick human detail (practice, travel, nerves, funny moment)
 A “what it taught us” line
